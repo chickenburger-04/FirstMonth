@@ -1,0 +1,609 @@
+/*==============================
+        GOOGLE FONTS RESET
+==============================*/
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+
+    font-family:'Poppins',sans-serif;
+    /*background:#FCFCFC;*/
+    background:#FFF9F8;
+    color:#2D2D2D;
+    overflow:hidden;
+    position:relative;
+
+}
+
+/*==============================
+        BACKGROUND GLOW
+==============================*/
+
+/*==============================
+        AMBIENT RED GLOW
+==============================*/
+
+.gradient-bg{
+
+    position:fixed;
+    inset:0;
+    overflow:hidden;
+    z-index:-2;
+
+}
+
+/* TOP LEFT */
+
+.gradient-bg::before{
+
+    content:"";
+
+    position:absolute;
+
+    width:900px;
+    height:900px;
+
+    top:-350px;
+    left:-350px;
+
+    border-radius:50%;
+
+    background:radial-gradient(circle,
+        rgba(177,18,38,.75) 0%,
+        rgba(177,18,38,.45) 35%,
+        rgba(177,18,38,.18) 60%,
+        transparent 80%
+    );
+
+    filter:blur(120px);
+
+    animation:glowLeft 12s ease-in-out infinite;
+
+}
+
+/* BOTTOM RIGHT */
+
+.gradient-bg::after{
+
+    content:"";
+
+    position:absolute;
+
+    width:950px;
+    height:950px;
+
+    bottom:-380px;
+    right:-380px;
+
+    border-radius:50%;
+
+    background:radial-gradient(circle,
+        rgba(177,18,38,.75) 0%,
+        rgba(177,18,38,.45) 35%,
+        rgba(177,18,38,.18) 60%,
+        transparent 80%
+    );
+
+    filter:blur(120px);
+
+    animation:glowRight 14s ease-in-out infinite;
+
+}
+
+/*==============================
+        CENTER GLOW
+==============================*/
+
+.gradient-bg span{
+
+    position:absolute;
+
+    width:500px;
+    height:500px;
+
+    left:50%;
+    top:50%;
+
+    transform:translate(-50%,-50%);
+
+    border-radius:50%;
+
+    background:radial-gradient(circle,
+        rgba(177,18,38,.18) 0%,
+        rgba(177,18,38,.08) 55%,
+        transparent 80%
+    );
+
+    filter:blur(90px);
+
+    animation:centerGlow 10s ease-in-out infinite;
+
+}
+/*==============================
+        GLOW ANIMATION
+==============================*/
+
+@keyframes glowLeft{
+
+    0%{
+
+        transform:translate(0,0);
+
+    }
+
+    50%{
+
+        transform:translate(45px,25px);
+
+    }
+
+    100%{
+
+        transform:translate(0,0);
+
+    }
+
+}
+
+@keyframes glowRight{
+
+    0%{
+
+        transform:translate(0,0);
+
+    }
+
+    50%{
+
+        transform:translate(-40px,-30px);
+
+    }
+
+    100%{
+
+        transform:translate(0,0);
+
+    }
+
+}
+
+@keyframes centerGlow{
+
+    0%{
+
+        transform:translate(-50%,-50%) scale(1);
+
+    }
+
+    50%{
+
+        transform:translate(-50%,-50%) scale(1.15);
+
+    }
+
+    100%{
+
+        transform:translate(-50%,-50%) scale(1);
+
+    }
+
+}
+
+/*==============================
+        PAPER TEXTURE
+==============================*/
+
+body::before{
+
+    content:"";
+    position:fixed;
+    inset:0;
+
+    background-image:
+    radial-gradient(rgba(0,0,0,.03) 1px, transparent 1px);
+
+    background-size:28px 28px;
+
+    pointer-events:none;
+
+    z-index:-1;
+
+}
+
+/*==============================
+            HERO
+==============================*/
+
+.hero{
+
+    min-height:100vh;
+
+    display:flex;
+
+    flex-direction:column;
+
+    justify-content:center;
+
+    align-items:center;
+
+    text-align:center;
+
+    padding:30px;
+
+    animation:fadeHero 1.5s ease;
+
+}
+
+/*==============================
+        SUBTITLE
+==============================*/
+
+.subtitle{
+
+    color:#7A0019;
+
+    letter-spacing:8px;
+
+    font-size:14px;
+
+    margin-bottom:30px;
+
+    text-transform:uppercase;
+
+    animation:fadeUp .8s ease;
+
+}
+
+/*==============================
+        TITLE
+==============================*/
+
+h1{
+
+    font-family:'Cormorant Garamond',serif;
+
+    font-size:78px;
+
+    line-height:1.1;
+
+    font-weight:700;
+
+    color:#2D2D2D;
+
+    animation:fadeUp .9s ease;
+
+}
+
+h1 span{
+
+    display:block;
+
+    font-size:100px;
+
+    color:#B11226;
+
+    margin-top:-5px;
+
+}
+
+/*==============================
+        LOVE
+==============================*/
+
+.love{
+
+    margin-top:55px;
+
+    color:#666;
+
+    font-size:18px;
+
+    letter-spacing:4px;
+
+    text-transform:uppercase;
+
+}
+
+h2{
+
+    margin-top:22px;
+
+    font-family:'Cormorant Garamond',serif;
+
+    font-size:60px;
+
+    color:#7A0019;
+
+    animation:fadeUp 2s ease;
+
+}
+
+/*==============================
+            BUTTON
+==============================*/
+
+.btn{
+
+    margin-top:65px;
+
+    padding:18px 48px;
+
+    border-radius:50px;
+
+    text-decoration:none;
+
+    background:#B11226;
+
+    color:white;
+
+    font-size:16px;
+
+    font-weight:500;
+
+    transition:.4s;
+
+    position:relative;
+
+    overflow:hidden;
+
+    box-shadow:
+    0 15px 35px rgba(177,18,38,.25);
+
+}
+
+.btn::before{
+
+    content:"";
+
+    position:absolute;
+
+    top:0;
+
+    left:-120%;
+
+    width:70%;
+
+    height:100%;
+
+    background:rgba(255,255,255,.4);
+
+    transform:skewX(-25deg);
+
+    transition:.8s;
+    background:linear-gradient(
+
+    90deg,
+
+    transparent,
+
+    rgba(255,255,255,.8),
+
+    transparent );
+
+}
+
+.btn:hover::before{
+
+    left:160%;
+
+}
+
+.btn:hover{
+
+    transform:translateY(-8px) scale(1.03);
+
+    box-shadow:
+
+    0 30px 55px rgba(177,18,38,.35);
+
+}
+
+/*==============================
+      FLOATING PETALS
+==============================*/
+
+.flowers{
+
+    position:fixed;
+
+    inset:0;
+
+    overflow:hidden;
+
+    pointer-events:none;
+
+    z-index:0;
+
+}
+
+.flower{
+
+    position:absolute;
+
+    width:10px;
+    height:18px;
+
+    background:rgba(138, 11, 28, 0.22);
+
+    border-radius:70% 0 70% 0;
+
+    opacity:.35;
+
+    animation:fall linear forwards;
+
+    transform-origin:center;
+
+    filter:blur(.3px);
+
+    
+
+}
+
+/*==============================
+        ANIMATIONS
+==============================*/
+
+@keyframes fadeHero{
+
+    from{
+
+        opacity:0;
+
+    }
+
+    to{
+
+        opacity:1;
+
+    }
+
+}
+
+@keyframes fadeUp{
+
+    from{
+
+        opacity:0;
+
+        transform:translateY(35px);
+
+    }
+
+    to{
+
+        opacity:1;
+
+        transform:translateY(0);
+
+    }
+
+}
+
+@keyframes fall{
+
+    0%{
+
+        transform:
+        translateY(-120px)
+        rotate(0deg);
+
+        opacity:0;
+
+    }
+
+    15%{
+
+        opacity:.35;
+
+    }
+
+    50%{
+
+        transform:
+        translateX(35px)
+        translateY(45vh)
+        rotate(180deg);
+
+    }
+
+    100%{
+
+        transform:
+        translateX(-25px)
+        translateY(110vh)
+        rotate(360deg);
+
+        opacity:0;
+
+    }
+
+}
+/*==============================
+        RESPONSIVE
+==============================*/
+
+@media(max-width:768px){
+
+    h1{
+
+        font-size:58px;
+
+    }
+
+    h2{
+
+        font-size:36px;
+
+    }
+
+    .love{
+
+        font-size:15px;
+
+        letter-spacing:2px;
+
+    }
+
+    .subtitle{
+
+        letter-spacing:5px;
+
+        font-size:12px;
+
+    }
+
+    .btn{
+
+        padding:16px 38px;
+
+        font-size:15px;
+
+    }
+
+}
+
+.subtitle{
+
+    animation:fadeUp .6s ease both;
+
+}
+
+h1{
+
+    animation:fadeUp 1s ease both;
+
+    animation-delay:.3s;
+
+}
+
+.love{
+
+    animation:fadeUp 1s ease both;
+
+    animation-delay:.7s;
+
+}
+
+h2{
+
+    animation:fadeUp 1s ease both;
+
+    animation-delay:1s;
+
+}
+
+.btn{
+
+    animation:fadeUp 1s ease both;
+
+    animation-delay:1.3s;
+
+}
